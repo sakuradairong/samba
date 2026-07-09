@@ -626,6 +626,29 @@ int main(int argc, const char **argv)
 		exit(1);
 	}
 
+	{
+		struct passwd null_gecos_pwd = *pwd;
+		struct samu *null_gecos_out = NULL;
+
+		null_gecos_pwd.pw_gecos = NULL;
+
+		null_gecos_out = samu_new(ctx);
+		if (null_gecos_out == NULL) {
+			fprintf(stderr, "Can't create samu structure.\n");
+			exit(1);
+		}
+
+		rv = samu_set_unix(null_gecos_out, &null_gecos_pwd);
+		if (!NT_STATUS_IS_OK(rv)) {
+			fprintf(stderr,
+				"samu_set_unix failed with NULL pw_gecos: %s\n",
+				nt_errstr(rv));
+			exit(1);
+		}
+
+		TALLOC_FREE(null_gecos_out);
+	}
+
 	samu_set_unix(out, pwd);
 
 	pdb_set_profile_path(out, "\\\\torture\\profile", PDB_SET);
