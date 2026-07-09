@@ -36,8 +36,12 @@ struct passwd *tcopy_passwd(TALLOC_CTX *mem_ctx,
 	size_t len = 0;
 
 	len += strlen(from->pw_name)+1;
-	len += strlen(from->pw_passwd)+1;
-	len += strlen(from->pw_gecos)+1;
+	if (from->pw_passwd != NULL) {
+		len += strlen(from->pw_passwd)+1;
+	}
+	if (from->pw_gecos != NULL) {
+		len += strlen(from->pw_gecos)+1;
+	}
 	len += strlen(from->pw_dir)+1;
 	len += strlen(from->pw_shell)+1;
 
