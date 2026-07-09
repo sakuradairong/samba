@@ -1,0 +1,35 @@
+# Local agent/tool state
+/.omo/
+/.codegraph
+/.debug-journal.md
+
+# Local Android build/debug outputs
+/android-build-debug/
+/android-artifacts/candidates/
+/android-artifacts/debug-originals/
+
+# Upstream source package is represented by the extracted source tree
+/samba-4.24.4.tar.gz
+
+# Local debug/input/package archives
+/*.zip
+/*.tar
+/*.tar.gz
+/*.tgz
+/*.txz
+/*.xz
+/*.7z
+/*.rar
+
+# Root-level logs and native build byproducts
+/*.log
+/*.tmp
+/*.bak
+/*.orig
+/*.rej
+/core
+/core.*
+/build/
+/dist/
+/out/
+/tmp/
